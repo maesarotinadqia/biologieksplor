@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adqia Eksplorasi — Media Pembelajaran Interaktif Genetika &amp; Kotak Saran</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #4338ca;
+      --secondary-light: #e0e7ff;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.2rem 1.25rem 3rem;
+      text-align: center;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 0.7rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto 1rem;
+      font-size: 0.98rem;
+      color: #e2e8f0;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(15, 23, 42, 0.32);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Navigation Tabs */
+    .nav-container {
+      max-width: 1120px;
+      margin: -1.6rem auto 1.5rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.55rem;
+      background: var(--surface);
+      padding: 0.55rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 0.78rem 0.55rem;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      text-align: center;
+    }
+
+    .nav-btn .zone-num {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      opacity: 0.85;
+    }
+
+    .nav-btn:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+    }
+
+    .nav-badge-count {
+      display: inline-block;
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.05rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+
+    .nav-btn.active .nav-badge-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1rem 3.5rem;
+    }
+
+    .zone-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .zone-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      margin-bottom: 1.15rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: #3730a3;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-bg);
+    }
+
+    /* ZONA 1: SIMULATOR & VISUAL DNA/RNA */
+    .sim-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0.85rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .strand-group {
+      margin-bottom: 1rem;
+    }
+
+    .strand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .base-track {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(38px, 1fr));
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .base-cell {
+      height: 44px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      user-select: none;
+    }
+
+    .base-cell.clickable {
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .base-cell.clickable:hover {
+      outline: 2px solid var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .b-A { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .b-T { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .b-U { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+    .b-G { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .b-C { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+
+    .codon-results {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    .codon-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 0.85rem 0.65rem;
+      text-align: center;
+    }
+
+    .codon-box.start-codon {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .codon-box.stop-codon {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .codon-code {
+      font-family: 'Courier New', monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--secondary);
+      letter-spacing: 2px;
+    }
+
+    .amino-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      color: var(--text);
+    }
+
+    .dna-rna-visual-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    /* ZONA 2: PUNNETT */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .mode-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    .cross-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-field label,
+    .input-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    select,
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.91rem;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus,
+    select:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .punnett-grid th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      text-align: center;
+      font-size: 0.98rem;
+    }
+
+    .punnett-grid td {
+      text-align: center;
+      font-weight: 800;
+      padding: 0.8rem 0.5rem;
+    }
+
+    .cell-pheno {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .summary-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    .summary-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.28rem 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    /* ZONA 3: KARTU KONSEP */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .topic-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      width: fit-content;
+    }
+
+    .badge-mendel { background: var(--secondary-light); color: var(--secondary); }
+    .badge-hereditas { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-mutasi { background: var(--accent-light); color: var(--accent); }
+
+    .topic-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .topic-ratio {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .topic-extra {
+      display: none;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .topic-card.expanded .topic-extra {
+      display: block;
+    }
+
+    .expand-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-top: 0.75rem;
+    }
+
+    /* ZONA 4: KUIS */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 12.5%;
+      transition: width 0.3s ease;
+    }
+
+    .q-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 0.88rem 1.05rem;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .opt-btn.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .opt-btn.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .q-explanation {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .result-view {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      display: none;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0 auto 1rem;
+    }
+
+    /* ZONA 5: KOTAK SARAN & REKAPAN */
+    .feedback-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .star-selector {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .star-btn {
+      flex: 1;
+      padding: 0.55rem 0.35rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .star-btn.selected {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: #92400e;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .dist-bars {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .dist-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 42px;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .dist-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .dist-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dist-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .recap-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip-btn {
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700
