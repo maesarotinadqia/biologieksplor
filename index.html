@@ -838,4 +838,1565 @@
       border: 1px solid #cbd5e1;
       background: #ffffff;
       font-size: 0.8rem;
-      font-weight: 700
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    .feedback-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .fb-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.95rem;
+    }
+
+    .fb-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .fb-author {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .fb-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .fb-badges {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .fb-badge-role {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .fb-badge-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--secondary-light);
+      color: var(--secondary);
+    }
+
+    .fb-badge-star {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: #92400e;
+    }
+
+    .fb-body {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .del-item-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-item-btn:hover {
+      color: var(--danger);
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .inline-notice {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.4rem;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 880px) {
+      .nav-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .feedback-workspace {
+        grid-template-columns: 1fr;
+      }
+      .dna-rna-visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .codon-results {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-badge">Laboratorium Virtual Biologi SMA — Genetika</div>
+    <h1>Adqia Eksplorasi</h1>
+    <p>Media pembelajaran interaktif untuk mengeksplorasi struktur DNA &amp; RNA, simulasi sintesis protein 12 basa, kalkulator persilangan Punnett, penyimpangan hukum Mendel, kuis evaluasi, dan kotak saran.</p>
+    <div class="progress-pill">
+      <span id="visited-status">Zona Belajar: 1/4</span>
+      <span>•</span>
+      <span id="header-quiz-status">Skor Kuis: Belum dikerjakan</span>
+      <span>•</span>
+      <span id="header-saran-status">Saran Masuk: 2</span>
+    </div>
+  </header>
+
+  <div class="nav-container">
+    <nav class="nav-tabs" aria-label="Menu Zona Pembelajaran">
+      <button type="button" class="nav-btn active" data-zone="zone-1">
+        <span class="zone-num">Zona 1</span>
+        DNA, RNA &amp; Sintesis
+      </button>
+      <button type="button" class="nav-btn" data-zone="zone-2">
+        <span class="zone-num">Zona 2</span>
+        Kalkulator Punnett
+      </button>
+      <button type="button" class="nav-btn" data-zone="zone-3">
+        <span class="zone-num">Zona 3</span>
+        Mendel &amp; Mutasi
+      </button>
+      <button type="button" class="nav-btn" data-zone="zone-4">
+        <span class="zone-num">Zona 4</span>
+        Kuis 8 Soal
+      </button>
+      <button type="button" class="nav-btn" data-zone="zone-5">
+        <span class="zone-num">Zona 5</span>
+        <span>Kotak Saran <span class="nav-badge-count" id="nav-saran-count">2</span></span>
+      </button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ======================================================= -->
+    <!-- ZONA 1: DNA vs RNA & SIMULATOR TRANSKRIPSI 12 BASA      -->
+    <!-- ======================================================= -->
+    <section id="zone-1" class="zone-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Simulator Transkripsi &amp; Translasi (12 Nukleotida)</h2>
+          <p class="card-subtitle">Klik kotak basa pada <strong>DNA Template (3' → 5')</strong> untuk mengubah urutan nukleotida secara langsung dan amati pembentukan kodon mRNA hingga asam amino.</p>
+        </div>
+
+        <div class="sim-toolbar">
+          <button type="button" class="btn btn-primary" id="btn-random-seq">Acak 12 Basa DNA</button>
+          <button type="button" class="btn btn-secondary" id="btn-start-seq">Pasang Kodon Start (TAC)</button>
+          <button type="button" class="btn btn-outline" id="btn-reset-seq">Reset Urutan Awal</button>
+        </div>
+
+        <div class="strand-group">
+          <div class="strand-header">
+            <span>1. DNA Template / Antisense (3' → 5') — <em>Klik kotak basa untuk mengganti (A → T → G → C)</em></span>
+            <span>12 Basa</span>
+          </div>
+          <div class="base-track" id="track-template"></div>
+        </div>
+
+        <div class="strand-group">
+          <div class="strand-header">
+            <span>2. DNA Coding / Sense (5' → 3') — <em>Untai Komplementer DNA</em></span>
+          </div>
+          <div class="base-track" id="track-coding"></div>
+        </div>
+
+        <div class="strand-group">
+          <div class="strand-header">
+            <span>3. mRNA / Kodon Hasil Transkripsi (5' → 3') — <em>Timin digantikan Urasil (U)</em></span>
+          </div>
+          <div class="base-track" id="track-mrna"></div>
+        </div>
+
+        <div class="strand-group">
+          <div class="strand-header">
+            <span>4. tRNA / Antikodon (3' → 5') — <em>Penerjemah di Ribosom</em></span>
+          </div>
+          <div class="base-track" id="track-trna"></div>
+        </div>
+
+        <div style="margin-top: 1.2rem;">
+          <div class="strand-header">
+            <span>5. Rantai Polipeptida Hasil Translasi (4 Triplet Kodon)</span>
+          </div>
+          <div class="codon-results" id="codon-output"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Perbandingan Struktur DNA dan RNA</h2>
+          <p class="card-subtitle">Ilustrasi skematis dan tabel perbedaan utama antara DNA (rantai ganda) dan RNA (rantai tunggal).</p>
+        </div>
+
+        <div class="dna-rna-visual-grid">
+          <div class="svg-box">
+            <svg viewBox="0 0 260 220" width="100%" height="210" role="img" aria-label="Ilustrasi DNA Rantai Ganda dan RNA Rantai Tunggal">
+              <text x="65" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">DNA (Double Helix)</text>
+              <path d="M 35 35 C 95 65, 35 95, 95 125 C 35 155, 95 185, 35 205" fill="none" stroke="#0f766e" stroke-width="4" />
+              <path d="M 95 35 C 35 65, 95 95, 35 125 C 95 155, 35 185, 95 205" fill="none" stroke="#1e3a8a" stroke-width="4" />
+              <line x1="48" y1="50" x2="82" y2="50" stroke="#94a3b8" stroke-width="2.5" />
+              <line x1="48" y1="80" x2="82" y2="80" stroke="#94a3b8" stroke-width="2.5" />
+              <line x1="48" y1="110" x2="82" y2="110" stroke="#94a3b8" stroke-width="2.5" />
+              <line x1="48" y1="140" x2="82" y2="140" stroke="#94a3b8" stroke-width="2.5" />
+              <line x1="48" y1="170" x2="82" y2="170" stroke="#94a3b8" stroke-width="2.5" />
+              <text x="65" y="218" text-anchor="middle" font-size="10" fill="#475569">Basa: A - T, G - C</text>
+
+              <line x1="132" y1="25" x2="132" y2="205" stroke="#cbd5e1" stroke-dasharray="4 4" />
+
+              <text x="195" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">RNA (Single Strand)</text>
+              <path d="M 180 35 C 215 70, 155 110, 200 150 C 225 175, 175 195, 185 205" fill="none" stroke="#d97706" stroke-width="4.5" />
+              <line x1="191" y1="55" x2="210" y2="55" stroke="#16a34a" stroke-width="3" />
+              <line x1="184" y1="85" x2="204" y2="85" stroke="#ea580c" stroke-width="3" />
+              <line x1="178" y1="118" x2="198" y2="118" stroke="#2563eb" stroke-width="3" />
+              <line x1="196" y1="150" x2="216" y2="150" stroke="#ca8a04" stroke-width="3" />
+              <line x1="192" y1="180" x2="212" y2="180" stroke="#ea580c" stroke-width="3" />
+              <text x="195" y="218" text-anchor="middle" font-size="10" fill="#475569">Basa: A, U, G, C</text>
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspek Pembeda</th>
+                  <th>DNA</th>
+                  <th>RNA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Struktur Rantai</strong></td>
+                  <td>Rantai ganda berpilin (<em>double helix</em>), panjang</td>
+                  <td>Rantai tunggal (<em>single strand</em>), pendek</td>
+                </tr>
+                <tr>
+                  <td><strong>Gula Pentosa</strong></td>
+                  <td>Deoksiribosa</td>
+                  <td>Ribosa</td>
+                </tr>
+                <tr>
+                  <td><strong>Basa Nitrogen</strong></td>
+                  <td>Adenin (A), Guanin (G), Sitosin (C), <strong>Timin (T)</strong></td>
+                  <td>Adenin (A), Guanin (G), Sitosin (C), <strong>Urasil (U)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Lokasi</strong></td>
+                  <td>Nukleus, mitokondria, kloroplas</td>
+                  <td>Nukleus, sitoplasma, ribosom</td>
+                </tr>
+                <tr>
+                  <td><strong>Kadar dalam Sel</strong></td>
+                  <td>Tetap (tidak dipengaruhi sintesis protein)</td>
+                  <td>Berubah-ubah sesuai aktivitas sintesis protein</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- ZONA 2: KALKULATOR PUNNETT (MONO, DI, ABO)              -->
+    <!-- ======================================================= -->
+    <section id="zone-2" class="zone-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Kalkulator Persilangan Hukum Mendel (Punnett Square)</h2>
+          <p class="card-subtitle">Pilih jenis persilangan di bawah ini untuk menghitung diagram papan catur Punnett serta rasio genotipe dan fenotipe secara otomatis.</p>
+        </div>
+
+        <div class="mode-tabs">
+          <button type="button" class="mode-btn active" data-mode="mono">1. Monohibrid (1 Sifat Beda)</button>
+          <button type="button" class="mode-btn" data-mode="di">2. Dihibrid (2 Sifat Beda)</button>
+          <button type="button" class="mode-btn" data-mode="abo">3. Golongan Darah (Sistem ABO)</button>
+        </div>
+
+        <div id="calc-mono">
+          <div class="cross-form">
+            <div class="form-field">
+              <label for="sel-mono-p1">Induk 1 (P1)</label>
+              <select id="sel-mono-p1">
+                <option value="TT">TT (Homozigot Dominan)</option>
+                <option value="Tt" selected>Tt (Heterozigot)</option>
+                <option value="tt">tt (Homozigot Resesif)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sel-mono-p2">Induk 2 (P2)</label>
+              <select id="sel-mono-p2">
+                <option value="TT">TT (Homozigot Dominan)</option>
+                <option value="Tt" selected>Tt (Heterozigot)</option>
+                <option value="tt">tt (Homozigot Resesif)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sel-mono-type">Pola Pewarisan</label>
+              <select id="sel-mono-type">
+                <option value="full" selected>Dominansi Penuh (T = Tinggi, t = Pendek)</option>
+                <option value="semi">Intermediet (TT = Merah, Tt = Merah Muda, tt = Putih)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="punnett-grid" id="table-mono"></table>
+          </div>
+          <div class="summary-grid" id="summary-mono"></div>
+        </div>
+
+        <div id="calc-di" style="display: none;">
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+            Alel kacang ercis: <strong>B</strong> = Bulat, <strong>b</strong> = Keriput | <strong>K</strong> = Kuning, <strong>k</strong> = Hijau.
+          </p>
+          <div class="cross-form">
+            <div class="form-field">
+              <label for="sel-di-p1b">Induk 1 — Bentuk Biji</label>
+              <select id="sel-di-p1b">
+                <option value="BB">BB (Bulat)</option>
+                <option value="Bb" selected>Bb (Bulat Heterozigot)</option>
+                <option value="bb">bb (Keriput)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sel-di-p1k">Induk 1 — Warna Biji</label>
+              <select id="sel-di-p1k">
+                <option value="KK">KK (Kuning)</option>
+                <option value="Kk" selected>Kk (Kuning Heterozigot)</option>
+                <option value="kk">kk (Hijau)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sel-di-p2b">Induk 2 — Bentuk Biji</label>
+              <select id="sel-di-p2b">
+                <option value="BB">BB (Bulat)</option>
+                <option value="Bb" selected>Bb (Bulat Heterozigot)</option>
+                <option value="bb">bb (Keriput)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sel-di-p2k">Induk 2 — Warna Biji</label>
+              <select id="sel-di-p2k">
+                <option value="KK">KK (Kuning)</option>
+                <option value="Kk" selected>Kk (Kuning Heterozigot)</option>
+                <option value="kk">kk (Hijau)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="punnett-grid" id="table-di"></table>
+          </div>
+          <div class="summary-grid" id="summary-di"></div>
+        </div>
+
+        <div id="calc-abo" style="display: none;">
+          <div class="cross-form">
+            <div class="form-field">
+              <label for="sel-abo-p1">Genotipe Ayah</label>
+              <select id="sel-abo-p1">
+                <option value="IA,IA">Golongan A Homozigot (IᴬIᴬ)</option>
+                <option value="IA,i" selected>Golongan A Heterozigot (Iᴬi)</option>
+                <option value="IB,IB">Golongan B Homozigot (IᴮIᴮ)</option>
+                <option value="IB,i">Golongan B Heterozigot (Iᴮi)</option>
+                <option value="IA,IB">Golongan AB (IᴬIᴮ)</option>
+                <option value="i,i">Golongan O (ii)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sel-abo-p2">Genotipe Ibu</label>
+              <select id="sel-abo-p2">
+                <option value="IA,IA">Golongan A Homozigot (IᴬIᴬ)</option>
+                <option value="IA,i">Golongan A Heterozigot (Iᴬi)</option>
+                <option value="IB,IB">Golongan B Homozigot (IᴮIᴮ)</option>
+                <option value="IB,i" selected>Golongan B Heterozigot (Iᴮi)</option>
+                <option value="IA,IB">Golongan AB (IᴬIᴮ)</option>
+                <option value="i,i">Golongan O (ii)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="punnett-grid" id="table-abo"></table>
+          </div>
+          <div class="summary-grid" id="summary-abo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- ZONA 3: KARTU EKSPLORASI MENDEL & MUTASI                -->
+    <!-- ======================================================= -->
+    <section id="zone-3" class="zone-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Kartu Eksplorasi: Penyimpangan Semu Mendel, Hereditas &amp; Mutasi</h2>
+          <p class="card-subtitle">Klik pada setiap kartu untuk membuka detail mekanisme genetis, rasio fenotipe, dan contoh penerapannya.</p>
+        </div>
+
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" data-cat="all">Semua Materi (12)</button>
+          <button type="button" class="pill-btn" data-cat="mendel">Penyimpangan Semu Mendel (5)</button>
+          <button type="button" class="pill-btn" data-cat="hereditas">Pautan Seks Manusia (2)</button>
+          <button type="button" class="pill-btn" data-cat="mutasi">Mutasi Gen &amp; Kromosom (5)</button>
+        </div>
+
+        <div class="cards-container" id="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- ZONA 4: KUIS EVALUASI 8 SOAL                            -->
+    <!-- ======================================================= -->
+    <section id="zone-4" class="zone-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Kuis Evaluasi Genetika (8 Soal)</h2>
+          <p class="card-subtitle">Uji pemahamanmu mengenai transkripsi, persilangan Mendel, penyimpangan semu, dan mutasi.</p>
+        </div>
+
+        <div id="quiz-box">
+          <div class="quiz-top">
+            <span id="q-counter">Soal 1 dari 8</span>
+            <span id="q-score">Skor: 0</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" id="q-bar"></div>
+          </div>
+
+          <div class="q-title" id="q-text"></div>
+          <div class="options-stack" id="q-options"></div>
+          <div class="q-explanation" id="q-explain"></div>
+
+          <div style="margin-top: 1.25rem; text-align: right;">
+            <button type="button" class="btn btn-primary" id="btn-next-q" style="display: none;">Soal Berikutnya →</button>
+          </div>
+        </div>
+
+        <div class="result-view" id="quiz-end">
+          <div class="score-ring" id="end-percent">0%</div>
+          <h3 id="end-heading" style="font-size: 1.35rem; margin-bottom: 0.45rem;">Selesai!</h3>
+          <p id="end-message" style="color: var(--text-muted); max-width: 520px; margin: 0 auto 1.5rem;"></p>
+          <button type="button" class="btn btn-primary" id="btn-retry-q">Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- ZONA 5: KOTAK SARAN & REKAPAN                           -->
+    <!-- ======================================================= -->
+    <section id="zone-5" class="zone-panel">
+      <div class="feedback-workspace">
+        <!-- Formulir Kotak Saran -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Kotak Saran &amp; Masukan</h2>
+            <p class="card-subtitle">Berikan tanggapan atau usulan pengembangan untuk media pembelajaran <strong>Adqia Eksplorasi</strong>.</p>
+          </div>
+
+          <form class="form-stack" id="suggestion-form">
+            <div class="input-group">
+              <label for="fb-name">Nama Pengisi (Opsional)</label>
+              <input type="text" id="fb-name" placeholder="Kosongkan jika ingin mengirim sebagai Anonim" />
+            </div>
+
+            <div class="input-group">
+              <label for="fb-role">Peran Responden</label>
+              <select id="fb-role">
+                <option value="Siswa SMA" selected>Siswa SMA</option>
+                <option value="Guru Biologi">Guru Biologi</option>
+                <option value="Mahasiswa / Dosen">Mahasiswa / Dosen</option>
+                <option value="Umum">Pengunjung Umum</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="fb-category">Topik / Bagian yang Dinilai</label>
+              <select id="fb-category">
+                <option value="Simulator DNA & RNA">Zona 1: Simulator DNA &amp; RNA</option>
+                <option value="Kalkulator Punnett">Zona 2: Kalkulator Punnett</option>
+                <option value="Kartu Materi & Kuis">Zona 3 &amp; 4: Kartu Materi &amp; Kuis</option>
+                <option value="Usulan Fitur Baru">Usulan Fitur / Materi Baru</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Penilaian Kemudahan &amp; Tampilan Media</label>
+              <div class="star-selector" id="star-selector">
+                <button type="button" class="star-btn" data-val="1">1 ★</button>
+                <button type="button" class="star-btn" data-val="2">2 ★</button>
+                <button type="button" class="star-btn" data-val="3">3 ★</button>
+                <button type="button" class="star-btn" data-val="4">4 ★</button>
+                <button type="button" class="star-btn selected" data-val="5">5 ★</button>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="fb-message">Kesan, Pesan, atau Saran Perbaikan *</label>
+              <textarea id="fb-message" rows="4" required placeholder="Tuliskan masukanmu mengenai simulasi genetika, tampilan, atau fitur tambahan yang dibutuhkan..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Kirim ke Kotak Saran
+            </button>
+            <div class="inline-notice" id="fb-submit-notice">✓ Terima kasih! Saran kamu berhasil dicatat ke dalam rekapan.</div>
+          </form>
+        </div>
+
+        <!-- Dashboard Rekapan Kotak Saran -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span>Rekapan Kotak Saran Masuk</span>
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Tersimpan di browser</span>
+            </h2>
+            <p class="card-subtitle">Statistik ringkas penilaian responden dan daftar saran yang dapat disalin atau diunduh ke Excel (.CSV).</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpi-total">0</div>
+              <div class="kpi-label">Total Saran Masuk</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpi-avg" style="color: var(--accent);">0.0 ★</div>
+              <div class="kpi-label">Rata-Rata Rating</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num" id="kpi-top-cat" style="font-size: 0.96rem; padding-top: 0.35rem; color: var(--secondary);">-</div>
+              <div class="kpi-label">Topik Terbanyak</div>
+            </div>
+          </div>
+
+          <div class="dist-bars" id="rating-dist-box"></div>
+
+          <div class="recap-toolbar">
+            <div class="filter-chips" id="recap-filters">
+              <button type="button" class="chip-btn active" data-filter="all">Semua</button>
+              <button type="button" class="chip-btn" data-filter="Siswa SMA">Siswa SMA</button>
+              <button type="button" class="chip-btn" data-filter="Guru Biologi">Guru Biologi</button>
+              <button type="button" class="chip-btn" data-filter="Mahasiswa / Dosen">Mahasiswa/Dosen</button>
+            </div>
+          </div>
+
+          <div class="feedback-feed" id="feedback-feed"></div>
+
+          <div class="export-bar">
+            <button type="button" class="btn btn-primary" id="btn-copy-recap">Salin Teks Rekapan</button>
+            <button type="button" class="btn btn-secondary" id="btn-download-csv">Unduh Rekapan (.CSV)</button>
+            <button type="button" class="btn btn-danger-outline" id="btn-clear-recap">Kosongkan Data</button>
+          </div>
+          <div class="inline-notice" id="recap-action-notice"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Adqia Eksplorasi</strong> — Dikembangkan oleh Maesarotin Adqia • Media Pembelajaran Interaktif Biologi SMA
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ==========================================
+      // NAVIGASI ZONA & PELACAK PROGRES
+      // ==========================================
+      const learningZones = new Set(['zone-1']);
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const panels = document.querySelectorAll('.zone-panel');
+      const visitedStatus = document.getElementById('visited-status');
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.zone;
+          navBtns.forEach(b => b.classList.remove('active'));
+          panels.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(targetId).classList.add('active');
+
+          if (['zone-1', 'zone-2', 'zone-3', 'zone-4'].includes(targetId)) {
+            learningZones.add(targetId);
+            visitedStatus.textContent = `Zona Belajar: ${learningZones.size}/4`;
+          }
+        });
+      });
+
+      // ==========================================
+      // ZONA 1: SIMULATOR TRANSKRIPSI 12 BASA
+      // ==========================================
+      const initialSeq = ['T', 'A', 'C', 'G', 'G', 'A', 'T', 'T', 'C', 'A', 'T', 'T'];
+      let dnaSeq = [...initialSeq];
+      const bases = ['A', 'T', 'G', 'C'];
+
+      const compDNA = { A: 'T', T: 'A', G: 'C', C: 'G' };
+      const transRNA = { A: 'U', T: 'A', G: 'C', C: 'G' };
+      const antiTRNA = { A: 'U', U: 'A', G: 'C', C: 'G' };
+
+      const geneticCode = {
+        AUG: 'Metionin (START)',
+        UUU: 'Fenilalanin', UUC: 'Fenilalanin',
+        UUA: 'Leusin', UUG: 'Leusin', CUU: 'Leusin', CUC: 'Leusin', CUA: 'Leusin', CUG: 'Leusin',
+        AUU: 'Isoleusin', AUC: 'Isoleusin', AUA: 'Isoleusin',
+        GUU: 'Valin', GUC: 'Valin', GUA: 'Valin', GUG: 'Valin',
+        UCU: 'Serin', UCC: 'Serin', UCA: 'Serin', UCG: 'Serin', AGU: 'Serin', AGC: 'Serin',
+        CCU: 'Prolin', CCC: 'Prolin', CCA: 'Prolin', CCG: 'Prolin',
+        ACU: 'Treonin', ACC: 'Treonin', ACA: 'Treonin', ACG: 'Treonin',
+        GCU: 'Alanin', GCC: 'Alanin', GCA: 'Alanin', GCG: 'Alanin',
+        UAU: 'Tirosin', UAC: 'Tirosin',
+        UAA: 'STOP (Ochre)', UAG: 'STOP (Amber)', UGA: 'STOP (Opal)',
+        CAU: 'Histidin', CAC: 'Histidin',
+        CAA: 'Glutamin', CAG: 'Glutamin',
+        AAU: 'Asparagin', AAC: 'Asparagin',
+        AAA: 'Lisin', AAG: 'Lisin',
+        GAU: 'Asam Aspartat', GAC: 'Asam Aspartat',
+        GAA: 'Asam Glutamat', GAG: 'Asam Glutamat',
+        UGU: 'Sistein', UGC: 'Sistein',
+        UGG: 'Triptofan',
+        CGU: 'Arginin', CGC: 'Arginin', CGA: 'Arginin', CGG: 'Arginin', AGA: 'Arginin', AGG: 'Arginin',
+        GGU: 'Glisin', GGC: 'Glisin', GGA: 'Glisin', GGG: 'Glisin'
+      };
+
+      function updateSimulator() {
+        const trTemplate = document.getElementById('track-template');
+        const trCoding = document.getElementById('track-coding');
+        const trMrna = document.getElementById('track-mrna');
+        const trTrna = document.getElementById('track-trna');
+        const codonOut = document.getElementById('codon-output');
+
+        trTemplate.innerHTML = '';
+        trCoding.innerHTML = '';
+        trMrna.innerHTML = '';
+        trTrna.innerHTML = '';
+        codonOut.innerHTML = '';
+
+        const mrnaArr = [];
+
+        dnaSeq.forEach((base, i) => {
+          const d1 = document.createElement('div');
+          d1.className = `base-cell b-${base} clickable`;
+          d1.textContent = base;
+          d1.title = 'Klik untuk ganti basa';
+          d1.addEventListener('click', () => {
+            dnaSeq[i] = bases[(bases.indexOf(dnaSeq[i]) + 1) % 4];
+            updateSimulator();
+          });
+          trTemplate.appendChild(d1);
+
+          const cBase = compDNA[base];
+          const d2 = document.createElement('div');
+          d2.className = `base-cell b-${cBase}`;
+          d2.textContent = cBase;
+          trCoding.appendChild(d2);
+
+          const mBase = transRNA[base];
+          mrnaArr.push(mBase);
+          const d3 = document.createElement('div');
+          d3.className = `base-cell b-${mBase}`;
+          d3.textContent = mBase;
+          trMrna.appendChild(d3);
+
+          const tBase = antiTRNA[mBase];
+          const d4 = document.createElement('div');
+          d4.className = `base-cell b-${tBase}`;
+          d4.textContent = tBase;
+          trTrna.appendChild(d4);
+        });
+
+        let halted = false;
+        for (let i = 0; i < 12; i += 3) {
+          const triplet = mrnaArr.slice(i, i + 3).join('');
+          const amino = geneticCode[triplet] || 'Tidak Dikenal';
+          const box = document.createElement('div');
+          box.className = 'codon-box';
+
+          let labelText = amino;
+          if (halted) {
+            labelText = '— (Translasi Berhenti)';
+          } else if (amino.includes('START')) {
+            box.classList.add('start-codon');
+          } else if (amino.includes('STOP')) {
+            box.classList.add('stop-codon');
+            halted = true;
+          }
+
+          box.innerHTML = `
+            <div style="font-size:0.74rem; color:#64748b; margin-bottom:2px;">Kodon ${(i / 3) + 1}</div>
+            <div class="codon-code">${triplet}</div>
+            <div class="amino-label">${labelText}</div>
+          `;
+          codonOut.appendChild(box);
+        }
+      }
+
+      document.getElementById('btn-random-seq').addEventListener('click', () => {
+        dnaSeq = Array.from({ length: 12 }, () => bases[Math.floor(Math.random() * 4)]);
+        updateSimulator();
+      });
+
+      document.getElementById('btn-start-seq').addEventListener('click', () => {
+        dnaSeq[0] = 'T';
+        dnaSeq[1] = 'A';
+        dnaSeq[2] = 'C';
+        updateSimulator();
+      });
+
+      document.getElementById('btn-reset-seq').addEventListener('click', () => {
+        dnaSeq = [...initialSeq];
+        updateSimulator();
+      });
+
+      updateSimulator();
+
+      // ==========================================
+      // ZONA 2: KALKULATOR PUNNETT (MONO, DI, ABO)
+      // ==========================================
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const calcPanels = {
+        mono: document.getElementById('calc-mono'),
+        di: document.getElementById('calc-di'),
+        abo: document.getElementById('calc-abo')
+      };
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modeBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          Object.values(calcPanels).forEach(el => el.style.display = 'none');
+          calcPanels[btn.dataset.mode].style.display = 'block';
+        });
+      });
+
+      function sortPair(a, b) {
+        if (a === b) return a + b;
+        return a === a.toUpperCase() ? a + b : b + a;
+      }
+
+      function renderMono() {
+        const p1 = document.getElementById('sel-mono-p1').value.split('');
+        const p2 = document.getElementById('sel-mono-p2').value.split('');
+        const type = document.getElementById('sel-mono-type').value;
+
+        const getPheno = (g) => {
+          if (type === 'full') return g.includes('T') ? 'Batang Tinggi' : 'Batang Pendek';
+          if (g === 'TT') return 'Bunga Merah';
+          if (g === 'Tt') return 'Bunga Merah Muda';
+          return 'Bunga Putih';
+        };
+
+        const gCount = {};
+        const pCount = {};
+        let html = `<thead><tr><th>Gamet P1 \\ P2</th><th>${p2[0]}</th><th>${p2[1]}</th></tr></thead><tbody>`;
+
+        p1.forEach(a1 => {
+          html += `<tr><th>${a1}</th>`;
+          p2.forEach(a2 => {
+            const geno = sortPair(a1, a2);
+            const pheno = getPheno(geno);
+            gCount[geno] = (gCount[geno] || 0) + 1;
+            pCount[pheno] = (pCount[pheno] || 0) + 1;
+            html += `<td>${geno}<span class="cell-pheno">${pheno}</span></td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody>`;
+        document.getElementById('table-mono').innerHTML = html;
+
+        document.getElementById('summary-mono').innerHTML = `
+          <div class="summary-box">
+            <h4>Rasio Genotipe</h4>
+            <ul class="summary-list">
+              ${Object.entries(gCount).map(([k, v]) => `<li><span><strong>${k}</strong></span><span>${v}/4 (${v * 25}%)</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="summary-box" style="border-left-color: var(--secondary);">
+            <h4 style="color: var(--secondary);">Rasio Fenotipe</h4>
+            <ul class="summary-list">
+              ${Object.entries(pCount).map(([k, v]) => `<li><span><strong>${k}</strong></span><span>${v}/4 (${v * 25}%)</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      ['sel-mono-p1', 'sel-mono-p2', 'sel-mono-type'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderMono);
+      });
+      renderMono();
+
+      function renderDi() {
+        const b1 = document.getElementById('sel-di-p1b').value.split('');
+        const k1 = document.getElementById('sel-di-p1k').value.split('');
+        const b2 = document.getElementById('sel-di-p2b').value.split('');
+        const k2 = document.getElementById('sel-di-p2k').value.split('');
+
+        const gam1 = [];
+        const gam2 = [];
+        b1.forEach(b => k1.forEach(k => gam1.push(b + k)));
+        b2.forEach(b => k2.forEach(k => gam2.push(b + k)));
+
+        const gCount = {};
+        const pCount = {};
+        let html = `<thead><tr><th>Gamet P1 \\ P2</th>${gam2.map(g => `<th>${g}</th>`).join('')}</tr></thead><tbody>`;
+
+        gam1.forEach(g1 => {
+          html += `<tr><th>${g1}</th>`;
+          gam2.forEach(g2 => {
+            const geno = sortPair(g1[0], g2[0]) + sortPair(g1[1], g2[1]);
+            const pheno = `${geno.includes('B') ? 'Bulat' : 'Keriput'} ${geno.includes('K') ? 'Kuning' : 'Hijau'}`;
+            gCount[geno] = (gCount[geno] || 0) + 1;
+            pCount[pheno] = (pCount[pheno] || 0) + 1;
+            html += `<td>${geno}<span class="cell-pheno">${pheno}</span></td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody>`;
+        document.getElementById('table-di').innerHTML = html;
+
+        document.getElementById('summary-di').innerHTML = `
+          <div class="summary-box" style="border-left-color: var(--secondary);">
+            <h4 style="color: var(--secondary);">Rasio Fenotipe (Total 16)</h4>
+            <ul class="summary-list">
+              ${Object.entries(pCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span><strong>${k}</strong></span><span>${v}/16 (${((v / 16) * 100).toFixed(1)}%)</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="summary-box">
+            <h4>Rincian Genotipe</h4>
+            <ul class="summary-list">
+              ${Object.entries(gCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span><strong>${k}</strong></span><span>${v}/16</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      ['sel-di-p1b', 'sel-di-p1k', 'sel-di-p2b', 'sel-di-p2k'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderDi);
+      });
+      renderDi();
+
+      function formatAllele(a) {
+        if (a === 'IA') return 'Iᴬ';
+        if (a === 'IB') return 'Iᴮ';
+        return 'i';
+      }
+
+      function combineABO(a1, a2) {
+        const order = { IA: 1, IB: 2, i: 3 };
+        const sorted = [a1, a2].sort((x, y) => order[x] - order[y]);
+        const key = sorted.join('');
+        const map = {
+          IAIA: { geno: 'IᴬIᴬ', pheno: 'Golongan A' },
+          IAi: { geno: 'Iᴬi', pheno: 'Golongan A' },
+          IBIB: { geno: 'IᴮIᴮ', pheno: 'Golongan B' },
+          IBi: { geno: 'Iᴮi', pheno: 'Golongan B' },
+          IAIB: { geno: 'IᴬIᴮ', pheno: 'Golongan AB' },
+          ii: { geno: 'ii', pheno: 'Golongan O' }
+        };
+        return map[key];
+      }
+
+      function renderABO() {
+        const p1 = document.getElementById('sel-abo-p1').value.split(',');
+        const p2 = document.getElementById('sel-abo-p2').value.split(',');
+
+        const gCount = {};
+        const pCount = {};
+        let html = `<thead><tr><th>Gamet Ayah \\ Ibu</th><th>${formatAllele(p2[0])}</th><th>${formatAllele(p2[1])}</th></tr></thead><tbody>`;
+
+        p1.forEach(a1 => {
+          html += `<tr><th>${formatAllele(a1)}</th>`;
+          p2.forEach(a2 => {
+            const res = combineABO(a1, a2);
+            gCount[res.geno] = (gCount[res.geno] || 0) + 1;
+            pCount[res.pheno] = (pCount[res.pheno] || 0) + 1;
+            html += `<td>${res.geno}<span class="cell-pheno">${res.pheno}</span></td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody>`;
+        document.getElementById('table-abo').innerHTML = html;
+
+        document.getElementById('summary-abo').innerHTML = `
+          <div class="summary-box" style="border-left-color: var(--secondary);">
+            <h4 style="color: var(--secondary);">Kemungkinan Golongan Darah Anak</h4>
+            <ul class="summary-list">
+              ${Object.entries(pCount).map(([k, v]) => `<li><span><strong>${k}</strong></span><span>${v * 25}% (${v}/4)</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="summary-box">
+            <h4>Rasio Genotipe</h4>
+            <ul class="summary-list">
+              ${Object.entries(gCount).map(([k, v]) => `<li><span><strong>${k}</strong></span><span>${v}/4</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      ['sel-abo-p1', 'sel-abo-p2'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderABO);
+      });
+      renderABO();
+
+      // ==========================================
+      // ZONA 3: KARTU KONSEP (12 KARTU)
+      // ==========================================
+      const topics = [
+        {
+          cat: 'mendel',
+          badge: 'Penyimpangan Semu Mendel',
+          cls: 'badge-mendel',
+          title: 'Atavisme (Interaksi Gen)',
+          ratio: 'Rasio F2 = 9 : 3 : 3 : 1',
+          desc: 'Interaksi dua pasang gen non-alelik yang memunculkan karakter baru pada keturunan.',
+          extra: '<strong>Contoh:</strong> Bentuk jengger ayam. R_P_ = Walnut (9), R_pp = Rose (3), rrP_ = Pea (3), rrpp = Single/Bilah (1).'
+        },
+        {
+          cat: 'mendel',
+          badge: 'Penyimpangan Semu Mendel',
+          cls: 'badge-mendel',
+          title: 'Epistasis & Hipostasis',
+          ratio: 'Rasio F2 = 12 : 3 : 1',
+          desc: 'Gen dominan (epistasis) menutupi ekspresi gen dominan lain yang bukan alelnya (hipostasis).',
+          extra: '<strong>Contoh:</strong> Warna sekam gandum. Gen H (hitam) menutupi K (kuning): 12 Hitam (H_K_ & H_kk) : 3 Kuning (hhK_) : 1 Putih (hhkk).'
+        },
+        {
+          cat: 'mendel',
+          badge: 'Penyimpangan Semu Mendel',
+          cls: 'badge-mendel',
+          title: 'Kriptomeri',
+          ratio: 'Rasio F2 = 9 : 3 : 4',
+          desc: 'Gen dominan tersembunyi bila berdiri sendiri dan baru tampak apabila bertemu gen dominan lainnya.',
+          extra: '<strong>Contoh:</strong> Bunga <em>Linaria maroccana</em>. A_B_ = Ungu (9), A_bb = Merah (3), aaB_ & aabb = Putih (4).'
+        },
+        {
+          cat: 'mendel',
+          badge: 'Penyimpangan Semu Mendel',
+          cls: 'badge-mendel',
+          title: 'Polimeri',
+          ratio: 'Rasio F2 = 15 : 1',
+          desc: 'Banyak pasang gen yang berdiri sendiri memengaruhi bagian tubuh yang sama secara kumulatif.',
+          extra: '<strong>Contoh:</strong> Warna biji gandum merah (M1M1M2M2 × m1m1m2m2). Minimal satu alel M menghasilkan warna merah (15), hanya m1m1m2m2 yang putih (1).'
+        },
+        {
+          cat: 'mendel',
+          badge: 'Penyimpangan Semu Mendel',
+          cls: 'badge-mendel',
+          title: 'Gen Komplementer',
+          ratio: 'Rasio F2 = 9 : 7',
+          desc: 'Dua pasang gen dominan yang saling melengkapi untuk memunculkan suatu fenotipe.',
+          extra: '<strong>Contoh:</strong> Warna bunga <em>Lathyrus odoratus</em>. Ungu hanya muncul jika kedua gen dominan hadir bersama (9 C_P_), sisanya putih (7).'
+        },
+        {
+          cat: 'hereditas',
+          badge: 'Hereditas Manusia (Pautan X)',
+          cls: 'badge-hereditas',
+          title: 'Buta Warna (Color Blind)',
+          ratio: 'Terpaut Kromosom X Resesif (Xᶜᵇ)',
+          desc: 'Kelainan genetik yang menyebabkan sel kerucut mata tidak mampu membedakan spektrum warna tertentu.',
+          extra: '<strong>Pewarisan:</strong> Laki-laki penderita (XᶜᵇY) mewariskan gen buta warna kepada seluruh anak perempuannya (sebagai <em>carrier</em> XᶜᵇX), tetapi tidak kepada anak laki-lakinya.'
+        },
+        {
+          cat: 'hereditas',
+          badge: 'Hereditas Manusia (Pautan X)',
+          cls: 'badge-hereditas',
+          title: 'Hemofilia',
+          ratio: 'Terpaut Kromosom X Resesif (Xʰ)',
+          desc: 'Gangguan pembekuan darah akibat kekurangan faktor pembeku darah VIII atau IX.',
+          extra: '<strong>Catatan Penting:</strong> Genotipe homozigot resesif pada wanita (XʰXʰ) umumnya bersifat letal (mematikan) sejak fase embrio.'
+        },
+        {
+          cat: 'mutasi',
+          badge: 'Mutasi Gen (Titik)',
+          cls: 'badge-mutasi',
+          title: 'Substitusi Basa (Transisi & Transversi)',
+          ratio: 'Perubahan 1 Basa Nitrogen',
+          desc: 'Penggantian satu pasang basa DNA dengan pasangan basa lainnya.',
+          extra: '<strong>Jenis:</strong> Transisi (purin ↔ purin atau pirimidin ↔ pirimidin) dan Transversi (purin ↔ pirimidin). Contoh: Anemia sel sabit.'
+        },
+        {
+          cat: 'mutasi',
+          badge: 'Mutasi Gen (Frameshift)',
+          cls: 'badge-mutasi',
+          title: 'Insersi & Delesi Basa',
+          ratio: 'Pergeseran Kerangka Baca',
+          desc: 'Penambahan (insersi) atau pengurangan (delesi) basa nitrogen yang menggeser seluruh triplet kodon berikutnya.',
+          extra: '<strong>Dampak:</strong> Mengubah seluruh rangkaian asam amino setelah titik mutasi sehingga protein kehilangan fungsi.'
+        },
+        {
+          cat: 'mutasi',
+          badge: 'Mutasi Kromosom (Struktur)',
+          cls: 'badge-mutasi',
+          title: 'Delesi, Duplikasi, Inversi & Translokasi',
+          ratio: 'Perubahan Struktur Kromosom',
+          desc: 'Perubahan susunan fisik segmen kromosom akibat patahan lengan kromosom.',
+          extra: '<strong>Contoh:</strong> Delesi lengan pendek kromosom nomor 5 menyebabkan Sindrom <em>Cri-du-chat</em> (tangisan seperti kucing).'
+        },
+        {
+          cat: 'mutasi',
+          badge: 'Mutasi Kromosom (Jumlah)',
+          cls: 'badge-mutasi',
+          title: 'Aneuploidi (Trisomi & Monosomi)',
+          ratio: '2n + 1 atau 2n - 1',
+          desc: 'Perubahan jumlah kromosom pada pasangan tertentu akibat gagal berpisah (<em>nondisjunction</em>).',
+          extra: '<strong>Contoh:</strong> Sindrom Down (47, +21), Sindrom Turner (45, XO), dan Sindrom Klinefelter (47, XXY).'
+        },
+        {
+          cat: 'mutasi',
+          badge: 'Mutasi Kromosom (Jumlah)',
+          cls: 'badge-mutasi',
+          title: 'Euploidi (Poliploidi)',
+          ratio: '3n (Triploid), 4n (Tetraploid)',
+          desc: 'Perubahan jumlah seluruh perangkat (set) kromosom dalam sel.',
+          extra: '<strong>Manfaat:</strong> Digunakan dalam pertanian menggunakan kolkisin untuk menghasilkan semangka tanpa biji (3n) yang berukuran besar.'
+        }
+      ];
+
+      function renderCards(filter = 'all') {
+        const grid = document.getElementById('cards-grid');
+        grid.innerHTML = '';
+
+        const items = filter === 'all' ? topics : topics.filter(t => t.cat === filter);
+        items.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'topic-card';
+          el.innerHTML = `
+            <div>
+              <span class="topic-badge ${item.cls}">${item.badge}</span>
+              <h3>${item.title}</h3>
+              <div class="topic-ratio">${item.ratio}</div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">${item.desc}</p>
+              <div class="topic-extra">${item.extra}</div>
+            </div>
+            <div class="expand-label">Klik kartu untuk melihat contoh ▾</div>
+          `;
+          el.addEventListener('click', () => {
+            el.classList.toggle('expanded');
+            el.querySelector('.expand-label').textContent = el.classList.contains('expanded')
+              ? 'Sembunyikan contoh ▴'
+              : 'Klik kartu untuk melihat contoh ▾';
+          });
+          grid.appendChild(el);
+        });
+      }
+
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCards(btn.dataset.cat);
+        });
+      });
+      renderCards('all');
+
+      // ==========================================
+      // ZONA 4: KUIS 8 SOAL
+      // ==========================================
+      const questions = [
+        {
+          q: '1. Jika rantai DNA template (3\' → 5\') memiliki urutan TAC - GGA - TTC, maka urutan kodon mRNA yang terbentuk adalah...',
+          opts: ['ATG - CCT - AAG', 'AUG - CCU - AAG', 'UAC - GGA - UUC', 'AUG - GGA - UUC'],
+          ans: 1,
+          exp: 'Transkripsi memasangkan T→A, A→U, G→C, dan C→G. Maka TAC menjadi AUG, GGA menjadi CCU, dan TTC menjadi AAG.'
+        },
+        {
+          q: '2. Komponen penyusun nukleotida yang membedakan DNA dengan RNA adalah...',
+          opts: ['Gugus fosfat dan basa purin', 'Gula pentosa dan basa pirimidin', 'Ikatan hidrogen dan gugus fosfat', 'Basa adenin dan guanin'],
+          ans: 1,
+          exp: 'DNA memiliki gula deoksiribosa dan pirimidin Timin (T), sedangkan RNA memiliki gula ribosa dan pirimidin Urasil (U).'
+        },
+        {
+          q: '3. Persilangan tanaman kacang ercis batang tinggi heterozigot (Tt) dengan sesamanya menghasilkan keturunan berbatang pendek sebesar...',
+          opts: ['25%', '50%', '75%', '100%'],
+          ans: 0,
+          exp: 'Tt × Tt menghasilkan 1 TT : 2 Tt : 1 tt. Genotipe tt (1/4 = 25%) berfenotipe batang pendek.'
+        },
+        {
+          q: '4. Pada persilangan dihibrid BbKk × BbKk, proporsi keturunan dengan fenotipe Biji Bulat Warna Hijau (B_kk) adalah...',
+          opts: ['9/16', '3/16', '1/16', '4/16'],
+          ans: 1,
+          exp: 'Rasio fenotipe F2 dihibrid adalah 9 Bulat Kuning : 3 Bulat Hijau (B_kk) : 3 Keriput Kuning : 1 Keriput Hijau.'
+        },
+        {
+          q: '5. Seorang ayah bergolongan darah AB (IᴬIᴮ) menikah dengan ibu bergolongan darah O (ii). Kemungkinan golongan darah anak-anaknya adalah...',
+          opts: ['A atau B (masing-masing 50%)', 'AB atau O (masing-masing 50%)', 'Hanya golongan AB (100%)', 'A, B, AB, dan O (masing-masing 25%)'],
+          ans: 0,
+          exp: 'Persilangan IᴬIᴮ × ii menghasilkan 50% Iᴬi (Golongan A) dan 50% Iᴮi (Golongan B).'
+        },
+        {
+          q: '6. Penyimpangan semu hukum Mendel dengan rasio fenotipe F2 = 9 : 3 : 4 karena sifat gen dominan tersembunyi bila berdiri sendiri disebut...',
+          opts: ['Polimeri', 'Atavisme', 'Kriptomeri', 'Epistasis dominan'],
+          ans: 2,
+          exp: 'Kriptomeri menghasilkan rasio 9 : 3 : 4, seperti pewarisan warna bunga Linaria maroccana.'
+        },
+        {
+          q: '7. Sindrom Down terjadi akibat peristiwa gagal berpisah (nondisjunction) yang menghasilkan susunan kromosom...',
+          opts: ['Monosomi kromosom X (45, XO)', 'Trisomi pada autosom nomor 21 (47, +21)', 'Delesi kromosom nomor 5', 'Trisomi gonosom (47, XXY)'],
+          ans: 1,
+          exp: 'Sindrom Down disebabkan oleh kelebihan satu salinan pada kromosom nomor 21 (trisomi 21).'
+        },
+        {
+          q: '8. Penyisipan (insersi) satu basa nitrogen pada urutan DNA berdampak besar pada sintesis protein karena...',
+          opts: ['Mengubah gula deoksiribosa menjadi ribosa', 'Menggeser kerangka baca (frameshift) seluruh kodon setelah titik mutasi', 'Menghentikan seluruh proses replikasi sel', 'Hanya memengaruhi satu asam amino saja'],
+          ans: 1,
+          exp: 'Insersi atau delesi 1 basa menggeser pembacaan triplet kodon (frameshift), sehingga urutan asam amino setelahnya berubah total.'
+        }
+      ];
+
+      let idxQ = 0;
+      let totalScore = 0;
+      let locked = false;
+
+      const qCounter = document.getElementById('q-counter');
+      const qScore = document.getElementById('q-score');
+      const qBar = document.getElementById('q-bar');
+      const qText = document.getElementById('q-text');
+      const qOptions = document.getElementById('q-options');
+      const qExplain = document.getElementById('q-explain');
+      const btnNextQ = document.getElementById('btn-next-q');
+      const headerQuizStatus = document.getElementById('header-quiz-status');
+
+      function drawQuestion() {
+        locked = false;
+        const item = questions[idxQ];
+        qCounter.textContent = `Soal ${idxQ + 1} dari ${questions.length}`;
+        qScore.textContent = `Skor: ${totalScore}`;
+        qBar.style.width = `${((idxQ + 1) / questions.length) * 100}%`;
+
+        qText.textContent = item.q;
+        qOptions.innerHTML = '';
+        qExplain.style.display = 'none';
+        btnNextQ.style.display = 'none';
+
+        item.opts.forEach((optText, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.textContent = `${String.fromCharCode(65 + i)}. ${optText}`;
+          btn.addEventListener('click', () => chooseOption(i, btn));
+          qOptions.appendChild(btn);
+        });
+      }
+
+      function chooseOption(selected, btnEl) {
+        if (locked) return;
+        locked = true;
+
+        const item = questions[idxQ];
+        const buttons = qOptions.querySelectorAll('.opt-btn');
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.ans) b.classList.add('is-correct');
+        });
+
+        if (selected === item.ans) {
+          totalScore++;
+          qScore.textContent = `Skor: ${totalScore}`;
+          qExplain.innerHTML = `<strong style="color: var(--success);">Benar!</strong> ${item.exp}`;
+        } else {
+          btnEl.classList.add('is-wrong');
+          qExplain.innerHTML = `<strong style="color: var(--danger);">Kurang tepat.</strong> ${item.exp}`;
+        }
+
+        qExplain.style.display = 'block';
+        btnNextQ.textContent = idxQ === questions.length - 1 ? 'Lihat Nilai Akhir' : 'Soal Berikutnya →';
+        btnNextQ.style.display = 'inline-flex';
+      }
+
+      btnNextQ.addEventListener('click', () => {
+        idxQ++;
+        if (idxQ < questions.length) {
+          drawQuestion();
+        } else {
+          document.getElementById('quiz-box').style.display = 'none';
+          const endView = document.getElementById('quiz-end');
+          endView.style.display = 'block';
+
+          const pct = Math.round((totalScore / questions.length) * 100);
+          document.getElementById('end-percent').textContent = `${pct}%`;
+          document.getElementById('end-heading').textContent = `Kamu menjawab benar ${totalScore} dari ${questions.length} soal!`;
+          headerQuizStatus.textContent = `Skor Kuis: ${pct}% (${totalScore}/${questions.length})`;
+
+          let desc = 'Coba pelajari kembali kartu materi di Zona 1 hingga Zona 3 lalu ulangi kuis untuk meningkatkan skor.';
+          if (pct === 100) {
+            desc = 'Luar biasa! Kamu menguasai seluruh materi genetika dengan sempurna.';
+          } else if (pct >= 75) {
+            desc = 'Hebat! Pemahamanmu tentang konsep genetika dan pewarisan sifat sudah sangat baik.';
+          }
+          document.getElementById('end-message').textContent = desc;
+        }
+      });
+
+      document.getElementById('btn-retry-q').addEventListener('click', () => {
+        idxQ = 0;
+        totalScore = 0;
+        document.getElementById('quiz-end').style.display = 'none';
+        document.getElementById('quiz-box').style.display = 'block';
+        drawQuestion();
+      });
+
+      drawQuestion();
+
+      // ==========================================
+      // ZONA 5: KOTAK SARAN & REKAPAN
+      // ==========================================
+      const STORAGE_KEY = 'adqia_eksplorasi_kotak_saran_v1';
+
+      const initialSuggestions = [
+        {
+          id: 'saran-1',
+          name: 'Rizky Pratama (XII IPA 2)',
+          role: 'Siswa SMA',
+          category: 'Simulator DNA & RNA',
+          rating: 5,
+          message: 'Simulator 12 basa yang bisa diklik langsung sangat membantu memahami perbedaan untai template, mRNA, dan antikodon tRNA.',
+          date: '05/12/2026, 09.20'
+        },
+        {
+          id: 'saran-2',
+          name: 'Guru Biologi SMAN 1 Masbagik',
+          role: 'Guru Biologi',
+          category: 'Kalkulator Punnett',
+          rating: 5,
+          message: 'Kalkulator Punnett 3 mode sangat praktis dipakai saat latihan soal persilangan di kelas. Bisa ditambahkan soal latihan pedigree (peta silsilah).',
+          date: '05/12/2026, 11.05'
+        }
+      ];
+
+      function loadSuggestions() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {
+          // Abaikan bila localStorage tidak tersedia
+        }
+        return [...initialSuggestions];
+      }
+
+      function saveSuggestions(data) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+          // Abaikan bila penyimpanan penuh/dibatasi
+        }
+      }
+
+      let suggestionList = loadSuggestions();
+      let selectedStar = 5;
+      let roleFilter = 'all';
+      let confirmClear = false;
+
+      // Pemilih Bintang Rating
+      const starBtns = document.querySelectorAll('.star-btn');
+      starBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedStar = Number(btn.dataset.val);
+          starBtns.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+
+      // Submit Form Kotak Saran
+      document.getElementById('suggestion-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('fb-name');
+        const roleEl = document.getElementById('fb-role');
+        const catEl = document.getElementById('fb-category');
+        const msgEl = document.getElementById('fb-message');
+
+        const message = msgEl.value.trim();
+        if (!message) return;
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('id-ID', {
+          day: '2-digit', month: '2-digit', year: 'numeric'
+        }) + ', ' + now.toLocaleTimeString('id-ID', {
+          hour: '2-digit', minute: '2-digit'
+        });
+
+        suggestionList.unshift({
+          id: 'saran-' + Date.now(),
+          name: nameEl.value.trim() || 'Anonim',
+          role: roleEl.value,
+          category: catEl.value,
+          rating: selectedStar,
+          message,
+          date: dateStr
+        });
+
+        saveSuggestions(suggestionList);
+        nameEl.value = '';
+        msgEl.value = '';
+
+        const notice = document.getElementById('fb-submit-notice');
+        notice.style.display = 'block';
+        setTimeout(() => { notice.style.display = 'none'; }, 3000);
+
+        renderRecap();
+      });
+
+      // Filter Rekapan per Peran
+      document.querySelectorAll('#recap-filters .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#recap-filters .chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          roleFilter = btn.dataset.filter;
+          renderRecap();
+        });
+      });
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderRecap() {
+        const total = suggestionList.length;
+        document.getElementById('nav-saran-count').textContent = total;
+        document.getElementById('header-saran-status').textContent = `Saran Masuk: ${total}`;
+        document.getElementById('kpi-total').textContent = total;
+
+        const avg = total > 0
+          ? (suggestionList.reduce((sum, item) => sum + item.rating, 0) / total).toFixed(1)
+          : '0.0';
+        document.getElementById('kpi-avg').textContent = `${avg} ★`;
+
+        if (total > 0) {
+          const counts = {};
+          suggestionList.forEach(item => {
+            counts[item.category] = (counts[item.category] || 0) + 1;
+          });
+          const topCategory = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+          document.getElementById('kpi-top-cat').textContent = topCategory;
+        } else {
+          document.getElementById('kpi-top-cat').textContent = '-';
+        }
+
+        // Distribusi Bintang
+        const distBox = document.getElementById('rating-dist-box');
+        let distHTML = '';
+        for (let star = 5; star >= 1; star--) {
+          const count = suggestionList.filter(i => i.rating === star).length;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          distHTML += `
+            <div class="dist-row">
+              <span>${star} Bintang</span>
+              <div class="dist-track"><div class="dist-fill" style="width: ${pct}%;"></div></div>
+              <span style="text-align:right;">${count}</span>
+            </div>
+          `;
+        }
+        distBox.innerHTML = distHTML;
+
+        // Daftar Saran Terfilter
+        const feedEl = document.getElementById('feedback-feed');
+        const filtered = roleFilter === 'all'
+          ? suggestionList
+          : suggestionList.filter(i => i.role === roleFilter);
+
+        if (filtered.length === 0) {
+          feedEl.innerHTML = `<div style="text-align:center; padding:1.5rem; color:var(--text-muted); font-size:0.9rem;">Belum ada saran untuk filter ini. Silakan kirim masukan melalui formulir di samping!</div>`;
+          return;
+        }
+
+        feedEl.innerHTML = '';
+        filtered.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'fb-item';
+          card.innerHTML = `
+            <div class="fb-item-top">
+              <div>
+                <div class="fb-author">${escapeHTML(item.name)}</div>
+                <div class="fb-meta">${escapeHTML(item.date)}</div>
+              </div>
+              <button type="button" class="del-item-btn" title="Hapus saran ini">Hapus</button>
+            </div>
+            <div class="fb-badges">
+              <span class="fb-badge-role">${escapeHTML(item.role)}</span>
+              <span class="fb-badge-cat">${escapeHTML(item.category)}</span>
+              <span class="fb-badge-star">${'★'.repeat(item.rating)} (${item.rating}/5)</span>
+            </div>
+            <div class="fb-body">${escapeHTML(item.message)}</div>
+          `;
+
+          card.querySelector('.del-item-btn').addEventListener('click', () => {
+            suggestionList = suggestionList.filter(f => f.id !== item.id);
+            saveSuggestions(suggestionList);
+            renderRecap();
+          });
+
+          feedEl.appendChild(card);
+        });
+      }
+
+      function copyTextToClipboard(text, noticeEl, msg) {
+        const showNotice = () => {
+          noticeEl.textContent = msg;
+          noticeEl.style.display = 'block';
+          setTimeout(() => { noticeEl.style.display = 'none'; }, 3200);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showNotice).catch(() => {
+            fallbackCopy(text);
+            showNotice();
+          });
+        } else {
+          fallbackCopy(text);
+          showNotice();
+        }
+      }
+
+      function fallbackCopy(str) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      // Salin Teks Rekapan
+      document.getElementById('btn-copy-recap').addEventListener('click', () => {
+        const total = suggestionList.length;
+        const avg = total > 0
+          ? (suggestionList.reduce((acc, i) => acc + i.rating, 0) / total).toFixed(2)
+          : '0.00';
+
+        const lines = [
+          '=== REKAPAN KOTAK SARAN ADQIA EKSPLORASI ===',
+          `Total Responden  : ${total} orang`,
+          `Rata-rata Rating : ${avg} / 5.0`,
+          '--------------------------------------------'
+        ];
+
+        suggestionList.forEach((item, idx) => {
+          lines.push(`${idx + 1}. [${item.date}] ${item.name} (${item.role}) — ${item.category} | Rating: ${item.rating}/5`);
+          lines.push(`   Saran: "${item.message}"`);
+        });
+
+        lines.push('============================================');
+
+        copyTextToClipboard(
+          lines.join('\n'),
+          document.getElementById('recap-action-notice'),
+          '✓ Teks rekapan kotak saran berhasil disalin ke clipboard!'
+        );
+      });
+
+      // Unduh Rekapan CSV
+      document.getElementById('btn-download-csv').addEventListener('click', () => {
+        const header = ['No', 'Tanggal', 'Nama', 'Peran', 'Topik', 'Rating', 'Isi Saran'];
+        const rows = suggestionList.map((item, idx) => [
+          idx + 1,
+          `"${item.date.replace(/"/g, '""')}"`,
+          `"${item.name.replace(/"/g, '""')}"`,
+          `"${item.role.replace(/"/g, '""')}"`,
+          `"${item.category.replace(/"/g, '""')}"`,
+          item.rating,
+          `"${item.message.replace(/"/g, '""')}"`
+        ].join(','));
+
+        const csvContent = '\uFEFF' + [header.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Rekapan_Kotak_Saran_Adqia_Eksplorasi.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        const notice = document.getElementById('recap-action-notice');
+        notice.textContent = '✓ File CSV rekapan berhasil diunduh!';
+        notice.style.display = 'block';
+        setTimeout(() => { notice.style.display = 'none'; }, 3200);
+      });
+
+      // Kosongkan Data Rekapan (2-klik konfirmasi)
+      const clearBtn = document.getElementById('btn-clear-recap');
+      clearBtn.addEventListener('click', () => {
+        if (!confirmClear) {
+          confirmClear = true;
+          clearBtn.textContent = 'Klik Lagi untuk Konfirmasi Hapus';
+          setTimeout(() => {
+            confirmClear = false;
+            clearBtn.textContent = 'Kosongkan Data';
+          }, 3500);
+        } else {
+          suggestionList = [];
+          saveSuggestions(suggestionList);
+          confirmClear = false;
+          clearBtn.textContent = 'Kosongkan Data';
+          renderRecap();
+        }
+      });
+
+      renderRecap();
+    });
+  </script>
+</body>
+</html>
